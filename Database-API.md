@@ -23,14 +23,27 @@ Addressbook.open(indexeddb).then((addrbook) => {
 
 Adds a raw contact object into the database.
 
-Returns a promise which will contain the ID of the newly made contact.
+Returns a promise which will contain the UUID pointing to the newly made contact.
+
+```javascript
+addrbook.add({name: "John", email: "cena@619.net", jcards: [...]}).then((uuid) => {
+   console.log(uuid);
+});
+```
+## update(contactObj) -> Promise\<Number\>
+
+Updates the contact object in the database.
+
+Returns a promise which will contain the UUID pointing to the contact.
 
 
 ```javascript
-addrbook.add({name: "John", email: "cena@619.net", jcards: [...]}).then((contact) => {
-   console.log(contact);
+addrbook.update(contactObj).then((uuid) => {
+   console.log(uuid);
 });
 ```
+
+**Note**: The update is based off the UUID in the `contact` object, if the UUID already exists in the database then `update`'ing will overwrite the older entry as per a IndexedDB Transaction [put](https://developer.mozilla.org/en-US/docs/Web/API/IDBObjectStore/put) describes.
 
 ## getAll() -> Promise\<Contact[]\>
 
@@ -60,14 +73,14 @@ addrbook.getNameAndId().then((contacts) => {
    console.log(contacts);
 });
 ```
-## getById(id) -> Promise\<Contact\>
+## getById(uuid) -> Promise\<Contact\>
 
-Get a specific contact with the given `ID`.
+Get a specific contact with the given `UUID`.
 
-The `ID`s are positive integers.
+The `UUID`s are positive integers.
 
 Returns a promise containing the element, will only succeed if the
-`ID` refereed to a valid contact in the database and can error if an incorrect `ID` is given.
+`UUID` refereed to a valid contact in the database and can error if an incorrect `UUID` is given.
 
 ```javascript
 addrbook.getById(1).then((contact) => {
@@ -76,14 +89,14 @@ addrbook.getById(1).then((contact) => {
   // contact does not exist
 });
 ```
-## deleteById(id) -> Promise\<void\>
+## deleteById(uuid) -> Promise\<void\>
 
-Get a specific contact with the given `ID`.
+Get a specific contact with the given `UUID`.
 
-The `ID`s are positive integers.
+The `UUID`s are positive integers.
 
 Returns a promise containing nothing, will only succeed if the
-`ID` refereed to a valid contact in the database and can error if an incorrect `ID` is given.
+`UUID` refereed to a valid contact in the database and can error if an incorrect `ID` is given.
 
 ```javascript
 addrbook.deleteById(1).then((_) => {
