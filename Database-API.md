@@ -19,46 +19,86 @@ Addressbook.open(indexeddb).then((addrbook) => {
 }); 
 ```
 
-## getAll() -> Promise\<Contact[]\>
-
-### Example
-```javascript
-// Get all the contacts
-addrbook.getAll().then((contacts) => {
-   console.log(contacts);
-});
-```
-
 ## add(rawContact) -> Promise\<Number\>
 
+Adds a raw contact object into the database.
+
+Returns a promise which will contain the ID of the newly made contact.
+
+
 ```javascript
-// Add contact
 addrbook.add({name: "John", email: "cena@619.net", jcards: [...]}).then((contact) => {
    console.log(contact);
 });
 ```
 
-## getNameAndId() -> Promise\<{ uuid: Number, name: String }\>
+## getAll() -> Promise\<Contact[]\>
+
+Gets a list of all contacts from the database
+
+Returns a promise of a list of contacts.
+
+This includes photos and all jCards.
 
 ```javascript
-// Get all ids & names of contacts
+addrbook.getAll().then((contacts) => {
+   console.log(contacts);
+});
+```
+
+
+## getNameAndId() -> Promise\<{ uuid: Number, name: String }[]\>
+
+Gets a list of just the uuid and the name of every contact in the database.
+
+Returns a Promise of an array filled with objects that have `uuid` and `name` fields.
+
+**Note**: Is faster than `getAll` if you only need names & ids does not load images which could be over a megabyte in size.
+
+```javascript
 addrbook.getNameAndId().then((contacts) => {
    console.log(contacts);
 });
 ```
 ## getById(id) -> Promise\<Contact\>
 
+Get a specific contact with the given `ID`.
+
+The `ID`s are positive integers.
+
+Returns a promise containing the element, will only succeed if the
+`ID` refereed to a valid contact in the database and can error if an incorrect `ID` is given.
+
 ```javascript
-// Get all ids & names of contacts
 addrbook.getById(1).then((contact) => {
    console.log(contact);
+}).catch((err) => {
+  // contact does not exist
 });
 ```
 ## deleteById(id) -> Promise\<void\>
 
+Get a specific contact with the given `ID`.
+
+The `ID`s are positive integers.
+
+Returns a promise containing nothing, will only succeed if the
+`ID` refereed to a valid contact in the database and can error if an incorrect `ID` is given.
+
 ```javascript
-// Get all ids & names of contacts
 addrbook.deleteById(1).then((_) => {
   // _ is undefined
+});
+```
+
+## searchByName(search) -> Promise<\{ uuid: Number, name: String }[]\>
+
+Gets all contacts which names match to the given `search` string.
+
+Returns a Promise of an array filled with objects that have `uuid` and `name` fields.
+
+```javascript
+addrbook.searchByName("bob").then((contacts) => {
+  // name & id's of matched contacts
 });
 ```
