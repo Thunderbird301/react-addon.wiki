@@ -4,7 +4,7 @@ The contact object is defined [here](https://github.com/Thunderbird301/react-add
 
 A contact object is built from a "raw Contact" which is what is exactly what is stored in the database.
 
-It is generally made created by the Database as it moves through the data layer to the UI.
+It is generally created by the Database as it moves through the data layer to the UI.
 
 After changes have been made and it is being written back into the database the `toJSON()` converts the object back into a database-friendly JSON object.
 
