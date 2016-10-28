@@ -1,5 +1,3 @@
-# Install Instructions
-
 
 # Building from source
 
@@ -27,12 +25,16 @@ Using Powershell
 
  * `make`
 
+# Install Instructions
+
 ## Installing into Thunderbird
 
 Drag the XPI file into the "Add-ons Manager" to install the add-on
 
 ## Open the React Tab
 
- * customize the main toolbar 
+ * right click on the main panel
+ * customize the main toolbar
  * drag-and-drop the "React" icon into a panel
  * click on the "React" to open the Addressbook
+
