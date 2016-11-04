@@ -221,5 +221,5 @@ Checks if two properties are identical
 
 | Param | Type | Description |
 | --- | --- | --- |
-| element | <code>Property</code> | The property to check |
+| element | <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> | The property to check |
 | index | <code>Integer</code> | The index of the other property |
