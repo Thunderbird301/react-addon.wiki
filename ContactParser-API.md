@@ -25,7 +25,7 @@ Parses a single property of a contact vCard for the UI
 
 | Param | Type | Description |
 | --- | --- | --- |
-| property | <code>Property</code> | The property to parse |
+| property | <code><[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> | The property to parse |
 | cProperty | <code>Array</code> | Contact property in UI |
 | tProperty | <code>Array</code> | Temporary contact property in UI (for editing purposes) |
 | cSections | <code>Array</code> | Contact sections in UI |
@@ -45,8 +45,8 @@ Adds a personal property to the personal and temporary contact fields for the UI
 | tpField | <code>Array</code> | Temporary personal details of contact fields in UI header (for editing purposes) |
 | type | <code>string</code> | The type of personal detail |
 | jCardIndex | <code>Intger</code> | Index of the jCard which the detail belongs to |
-| cProperty | <code>Property</code> | Contact property in UI header |
-| tProperty | <code>Property</code> | Temporary contact property in UI header (for editing purposes) |
+| cProperty | <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> | Contact property in UI header |
+| tProperty | <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> | Temporary contact property in UI header (for editing purposes) |
 | content | <code>string</code> | The content of the property |
 
 <a name="ContactParser._addFieldProperty"></a>
@@ -61,7 +61,7 @@ Adds a property to the appropriate contact section for displaying the contact in
 | content | <code>string</code> | The content of the property |
 | sections | <code>Array</code> | The sections of the contact |
 | jCardIndex | <code>Integer</code> | Index of the jCard which the detail belongs to |
-| property | <code>Property</code> | Property to add |
+| property | <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> | Property to add |
 
 <a name="ContactParser.updateContent"></a>
 
@@ -203,14 +203,14 @@ Cancels the editing of a contact and resets the temporary fields to the original
 
 <a name="ContactParser.findCloneProperty"></a>
 
-### ContactParser.findCloneProperty(property, contact) ⇒ <code>Property</code>
+### ContactParser.findCloneProperty(property, contact) ⇒ <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code>
 Finds a property within a contact
 
-**Returns**: <code>Property</code> - property - the identical found property
+**Returns**: <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> - property - the identical found property
 
 | Param | Type | Description |
 | --- | --- | --- |
-| property | <code>Property</code> | The property to find |
+| property | <code>[Property](http://mozilla-comm.github.io/ical.js/api/ICAL.Property.html)</code> | The property to find |
 | contact | <code>Contact</code> | The contact to search through |
 
 <a name="ContactParser.equals"></a>
