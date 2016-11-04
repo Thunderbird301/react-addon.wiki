@@ -217,6 +217,7 @@ Finds a property within a contact
 
 ### ContactParser.equals(element, index)
 Checks if two properties are identical
+
 **this**: <code>Array</code>
 
 | Param | Type | Description |
